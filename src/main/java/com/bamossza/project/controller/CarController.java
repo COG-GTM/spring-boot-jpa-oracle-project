@@ -40,7 +40,7 @@ public class CarController {
             carService.add(car);
             return ResponseEntity.status(HttpStatus.OK).build();
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Failed to add car", e);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }
@@ -77,7 +77,7 @@ public class CarController {
             carService.update(id, car);
             return ResponseEntity.status(HttpStatus.OK).build();
         } catch (Exception e) {
-            e.printStackTrace();
+            logger.error("Failed to update car {}", id, e);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
     }
